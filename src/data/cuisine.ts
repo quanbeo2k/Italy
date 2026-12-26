@@ -22,7 +22,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'pasta',
     name: 'Pasta',
     origin: 'Toàn nước Ý (hơn 350 hình dáng khác nhau)',
-    image: assetUrl('images/food-pasta.jpg'),
+    image: assetUrl('images/food-pasta-single.jpg'),
     ingredients: [
       'Bột lúa mì cứng Semolina',
       'Trứng gà tươi (với pasta vùng Bắc Ý)',
@@ -38,7 +38,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'lasagna',
     name: 'Lasagna',
     origin: 'Bologna, vùng Emilia-Romagna',
-    image: assetUrl('images/food-pasta.jpg'),
+    image: assetUrl('images/food-lasagna.jpg'),
     ingredients: [
       'Lá mì phẳng tươi (thường pha rau chân vịt xanh)',
       'Sốt thịt bò hầm chậm Ragù alla Bolognese',
@@ -54,7 +54,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'risotto',
     name: 'Risotto',
     origin: 'Milan & Đồng bằng sông Po (Bắc Ý)',
-    image: assetUrl('images/food-pasta.jpg'),
+    image: assetUrl('images/food-risotto.jpg'),
     ingredients: [
       'Gạo hạt tròn giàu tinh bột (Arborio hoặc Carnaroli)',
       'Nước dùng hầm nóng chan từng muôi',
