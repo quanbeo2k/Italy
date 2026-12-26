@@ -1,3 +1,4 @@
+import { assetUrl } from '../lib/assets';
 import type { ItalyLocation, LandmarkItem } from '../types/italy';
 
 export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
@@ -10,7 +11,7 @@ export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
     tagline: 'Thành phố Vĩnh hằng & Đấu trường Colosseum',
     summary:
       'Thủ đô nước Ý, nơi lưu giữ Đấu trường La Mã Colosseum, đền Pantheon và đài phun nước Trevi.',
-    image: '/images/history-rome.jpg',
+    image: assetUrl('images/history-rome.jpg'),
     targetSection: 'landmarks',
     tourStopId: 'stop-rome',
   },
@@ -23,7 +24,7 @@ export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
     tagline: 'Quốc gia nhỏ nhất thế giới & Vương cung Thánh đường Thánh Peter',
     summary:
       'Trung tâm Công giáo toàn cầu với Nhà nguyện Sistine và tuyệt tác mái vòm của Michelangelo.',
-    image: '/images/landmark-vatican.jpg',
+    image: assetUrl('images/landmark-vatican.jpg'),
     targetSection: 'landmarks',
     tourStopId: 'stop-vatican',
   },
@@ -36,7 +37,7 @@ export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
     tagline: 'Thành phố trên mặt nước với hơn 400 cây cầu',
     summary:
       'Kênh đào Grand Canal uốn lượn, quảng trường San Marco và những con thuyền Gondola lãng mạn.',
-    image: '/images/culture-venice.jpg',
+    image: assetUrl('images/culture-venice.jpg'),
     targetSection: 'landmarks',
     tourStopId: 'stop-venice',
   },
@@ -49,7 +50,7 @@ export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
     tagline: 'Cái nôi của thời kỳ Phục Hưng',
     summary:
       'Nhà thờ Duomo Santa Maria del Fiore, Bảo tàng Uffizi và cây cầu cổ Ponte Vecchio.',
-    image: '/images/landmark-florence.jpg',
+    image: assetUrl('images/landmark-florence.jpg'),
     targetSection: 'landmarks',
     tourStopId: 'stop-florence',
   },
@@ -62,7 +63,7 @@ export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
     tagline: 'Kinh đô Thời trang & Thiết kế toàn cầu',
     summary:
       'Nhà thờ Duomo Milan bằng đá cẩm thạch trắng, Galleria Vittorio Emanuele II và Tuần lễ Thời trang Milan.',
-    image: '/images/fashion-milan.jpg',
+    image: assetUrl('images/fashion-milan.jpg'),
     targetSection: 'fashion',
     tourStopId: 'stop-milan-fashion',
   },
@@ -75,7 +76,7 @@ export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
     tagline: 'Tháp nghiêng Pisa & Quảng trường Kỳ tích',
     summary:
       'Công trình tháp chuông nổi tiếng nghiêng gần 4 độ suốt hơn 800 năm mà vẫn đứng vững.',
-    image: '/images/landmark-pisa.jpg',
+    image: assetUrl('images/landmark-pisa.jpg'),
     targetSection: 'landmarks',
     tourStopId: 'stop-pisa',
   },
@@ -88,7 +89,7 @@ export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
     tagline: 'Bờ biển đẹp nhất Địa Trung Hải',
     summary:
       'Những ngôi làng rực rỡ sắc màu như Positano cheo leo trên vách đá hướng ra làn nước ngọc lam.',
-    image: '/images/landmark-amalfi.jpg',
+    image: assetUrl('images/landmark-amalfi.jpg'),
     targetSection: 'landmarks',
     tourStopId: 'stop-amalfi',
   },
@@ -101,7 +102,7 @@ export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
     tagline: 'Quê hương của Pizza Napoli & Núi lửa Vesuvius',
     summary:
       'Thành phố cảng sôi động phía Nam, cái nôi của Pizza Margherita và cửa ngõ đến thành cổ Pompeii.',
-    image: '/images/food-pizza.jpg',
+    image: assetUrl('images/food-pizza.jpg'),
     targetSection: 'cuisine',
     tourStopId: 'stop-cuisine',
   },
@@ -114,7 +115,7 @@ export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
     tagline: 'Thủ phủ Siêu xe Ý (Ferrari, Lamborghini, Pagani, Maserati)',
     summary:
       'Vùng đất huyền thoại nơi tiếng gầm động cơ V12 hòa quyện cùng nghệ thuật chế tác cơ khí đỉnh cao.',
-    image: '/images/supercar-ferrari.jpg',
+    image: assetUrl('images/supercar-ferrari.jpg'),
     targetSection: 'supercars',
     tourStopId: 'stop-supercars',
   },
@@ -127,7 +128,7 @@ export const ITALY_MAP_LOCATIONS: ItalyLocation[] = [
     tagline: 'Đại học cổ nhất phương Tây (1088) & Quê hương Ducati',
     summary:
       'Thành phố tri thức với mái vòm hành lang dài 62 km, sốt Bolognese và hãng mô tô Ducati lừng danh.',
-    image: '/images/science-renaissance.jpg',
+    image: assetUrl('images/science-renaissance.jpg'),
     targetSection: 'science',
     tourStopId: 'stop-science',
   },
@@ -140,7 +141,7 @@ export const LANDMARKS: LandmarkItem[] = [
     city: 'Rome (Lazio)',
     coordinatesLabel: '41.8902° N, 12.4922° E',
     mapLocationId: 'rome',
-    image: '/images/history-rome.jpg',
+    image: assetUrl('images/history-rome.jpg'),
     history:
       'Khởi công năm 72 SCN dưới triều Hoàng đế Vespasian và khánh thành năm 80 SCN, Colosseum là đấu trường lớn nhất từng được Đế chế La Mã xây dựng với sức chứa hơn 50.000 khán giả. Nơi đây từng diễn ra những trận đấu giác đấu và lễ hội hoành tráng kéo dài 100 ngày.',
     highlights: [
@@ -156,7 +157,7 @@ export const LANDMARKS: LandmarkItem[] = [
     city: 'Venice (Veneto)',
     coordinatesLabel: '45.4408° N, 12.3155° E',
     mapLocationId: 'venice',
-    image: '/images/culture-venice.jpg',
+    image: assetUrl('images/culture-venice.jpg'),
     history:
       'Được xây dựng từ thế kỷ V trên 118 hòn đảo nhỏ giữa đầm phá Venice, thành phố nổi lên nhờ hàng triệu cọc gỗ thông và gỗ sồi đóng sâu xuống lớp bùn sét — loại gỗ này khi ngâm trong nước mặn không khí lại hóa cứng như đá theo thời gian. Venice từng là Cộng hòa Hàng hải giàu có bậc nhất châu Âu.',
     highlights: [
@@ -172,7 +173,7 @@ export const LANDMARKS: LandmarkItem[] = [
     city: 'Florence (Tuscany)',
     coordinatesLabel: '43.7696° N, 11.2558° E',
     mapLocationId: 'florence',
-    image: '/images/landmark-florence.jpg',
+    image: assetUrl('images/landmark-florence.jpg'),
     history:
       'Florence chính là nơi ánh bình minh Phục Hưng ló rạng vào thế kỷ XV. Trung tâm thành phố nổi bật với mái vòm gạch nung khổng lồ của Nhà thờ Duomo do Filippo Brunelleschi thiết kế — một kỳ tích kỹ thuật không cần giàn giáo chống đỡ ở trung tâm.',
     highlights: [
@@ -188,7 +189,7 @@ export const LANDMARKS: LandmarkItem[] = [
     city: 'Milan (Lombardy)',
     coordinatesLabel: '45.4642° N, 9.1900° E',
     mapLocationId: 'milan',
-    image: '/images/fashion-milan.jpg',
+    image: assetUrl('images/fashion-milan.jpg'),
     history:
       'Milan là giao điểm giữa lịch sử trung cổ và nhịp sống hiện đại bậc nhất nước Ý. Quảng trường trung tâm tỏa sáng với Nhà thờ Duomo di Milano gồm 3.400 bức tượng đá cẩm thạch mất gần 600 năm hoàn thiện, nằm ngay cạnh thương xá kính vòm Galleria Vittorio Emanuele II xây từ năm 1865.',
     highlights: [
@@ -204,7 +205,7 @@ export const LANDMARKS: LandmarkItem[] = [
     city: 'Pisa (Tuscany)',
     coordinatesLabel: '43.7230° N, 10.3966° E',
     mapLocationId: 'pisa',
-    image: '/images/landmark-pisa.jpg',
+    image: assetUrl('images/landmark-pisa.jpg'),
     history:
       'Khởi công năm 1173 như tháp chuông của Nhà thờ Pisa, công trình bắt đầu nghiêng ngay khi xây đến tầng thứ 3 do nền đất sét và cát mềm. Thay vì phá bỏ, các kiến trúc sư đã điều chỉnh độ cao các tầng trên cong nhẹ ngược lại, tạo nên dáng đứng độc nhất vô nhị kéo dài 200 năm xây dựng.',
     highlights: [
@@ -220,7 +221,7 @@ export const LANDMARKS: LandmarkItem[] = [
     city: 'Amalfi & Positano (Campania)',
     coordinatesLabel: '40.6333° N, 14.6029° E',
     mapLocationId: 'amalfi',
-    image: '/images/landmark-amalfi.jpg',
+    image: assetUrl('images/landmark-amalfi.jpg'),
     history:
       'Trải dài 50 km dọc bán đảo Sorrento phía Nam Naples, Amalfi từng là một Cộng hòa Hàng hải hùng mạnh vào thế kỷ X–XI, nơi bộ luật hàng hải Tabula Amalphitana ra đời. Ngày nay, những ngôi làng pastel bám dọc vách đá dựng đứng hướng ra biển Tyrrhenian là điểm nghỉ dưỡng mơ ước toàn cầu.',
     highlights: [
@@ -236,7 +237,7 @@ export const LANDMARKS: LandmarkItem[] = [
     city: 'Vatican (trong lòng Rome)',
     coordinatesLabel: '41.9022° N, 12.4539° E',
     mapLocationId: 'vatican',
-    image: '/images/landmark-vatican.jpg',
+    image: assetUrl('images/landmark-vatican.jpg'),
     history:
       'Với diện tích chỉ 0,49 km² và dân số khoảng 800 người, Vatican là quốc gia có chủ quyền nhỏ nhất thế giới về cả diện tích lẫn dân số. Được thành lập theo Hiệp ước Lateran năm 1929, nơi đây cất giữ một trong những bộ sưu tập nghệ thuật và thư tịch cổ quý giá nhất nhân loại.',
     highlights: [

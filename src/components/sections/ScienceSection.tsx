@@ -4,6 +4,7 @@ import {
   MODERN_TECH_PILLARS,
   SCIENCE_FIGURES,
 } from '../../data/science';
+import { assetUrl } from '../../lib/assets';
 
 interface ScienceSectionProps {
   onNarrate: (stopId: string) => void;
@@ -41,7 +42,7 @@ export function ScienceSection({ onNarrate }: ScienceSectionProps) {
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
           <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm lg:col-span-5">
             <img
-              src="/images/science-renaissance.jpg"
+              src={assetUrl('images/science-renaissance.jpg')}
               alt="Kính thiên văn và bản thảo khoa học thời Phục Hưng Ý"
               className="h-64 w-full object-cover sm:h-72"
             />

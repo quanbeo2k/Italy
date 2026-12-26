@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Compass, Headphones, MapPin, Sparkles } from 'lucide-react';
+import { assetUrl } from '../lib/assets';
 
 interface HeroSectionProps {
   onStartJourney: () => void;
@@ -18,7 +19,7 @@ export function HeroSection({
       {/* Fullscreen Hero Image */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero-italy.jpg"
+          src={assetUrl('images/hero-italy.jpg')}
           alt="Toàn cảnh nước Ý trong ánh hoàng hôn rực rỡ"
           className="h-full w-full object-cover object-center opacity-70"
         />

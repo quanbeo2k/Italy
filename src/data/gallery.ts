@@ -1,3 +1,4 @@
+import { assetUrl } from '../lib/assets';
 import type { GalleryItem } from '../types/italy';
 
 export const GALLERY_ITEMS: GalleryItem[] = [
@@ -6,7 +7,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Hoàng hôn trên bầu trời Rome',
     category: 'Danh lam',
     location: 'Rome, Lazio',
-    image: '/images/hero-italy.jpg',
+    image: assetUrl('images/hero-italy.jpg'),
     caption: 'Những mái vòm Phục Hưng và hàng cây bách nhuộm sắc vàng Địa Trung Hải.',
   },
   {
@@ -14,7 +15,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Đấu trường La Mã Colosseum',
     category: 'Danh lam',
     location: 'Rome, Lazio',
-    image: '/images/history-rome.jpg',
+    image: assetUrl('images/history-rome.jpg'),
     caption: 'Kiệt tác kiến trúc La Mã gần 2.000 năm tuổi đứng sừng sững giữa lòng thủ đô.',
   },
   {
@@ -22,7 +23,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Kênh đào Grand Canal lúc chạng vạng',
     category: 'Danh lam',
     location: 'Venice, Veneto',
-    image: '/images/culture-venice.jpg',
+    image: assetUrl('images/culture-venice.jpg'),
     caption: 'Thuyền Gondola lướt êm giữa những cung điện Gothic soi bóng xuống mặt nước.',
   },
   {
@@ -30,7 +31,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Mái vòm Duomo & Cầu Ponte Vecchio',
     category: 'Danh lam',
     location: 'Florence, Tuscany',
-    image: '/images/landmark-florence.jpg',
+    image: assetUrl('images/landmark-florence.jpg'),
     caption: 'Cái nôi của nghệ thuật Phục Hưng bên dòng sông Arno thơ mộng.',
   },
   {
@@ -38,7 +39,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Ngôi làng vách đá Positano',
     category: 'Danh lam',
     location: 'Amalfi Coast, Campania',
-    image: '/images/landmark-amalfi.jpg',
+    image: assetUrl('images/landmark-amalfi.jpg'),
     caption: 'Sắc màu pastel rực rỡ bên làn nước xanh ngọc lam của biển Tyrrhenian.',
   },
   {
@@ -46,7 +47,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Tháp nghiêng Pisa trên Quảng trường Kỳ tích',
     category: 'Danh lam',
     location: 'Pisa, Tuscany',
-    image: '/images/landmark-pisa.jpg',
+    image: assetUrl('images/landmark-pisa.jpg'),
     caption: 'Công trình tháp chuông bằng đá cẩm thạch trắng nổi tiếng khắp năm châu.',
   },
   {
@@ -54,7 +55,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Quảng trường Thánh Peter lúc bình minh',
     category: 'Danh lam',
     location: 'Vatican City',
-    image: '/images/landmark-vatican.jpg',
+    image: assetUrl('images/landmark-vatican.jpg'),
     caption: 'Hàng cột Bernini ôm trọn quảng trường trước Vương cung Thánh đường vĩ đại.',
   },
   {
@@ -62,7 +63,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Pizza Napoli nướng lò củi',
     category: 'Ẩm thực',
     location: 'Naples, Campania',
-    image: '/images/food-pizza.jpg',
+    image: assetUrl('images/food-pizza.jpg'),
     caption: 'Viền bánh giòn phồng đặc trưng với cà chua San Marzano, mozzarella và húng quế.',
   },
   {
@@ -70,7 +71,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Bộ ba Pasta, Lasagna & Risotto',
     category: 'Ẩm thực',
     location: 'Bắc & Trung Ý',
-    image: '/images/food-pasta.jpg',
+    image: assetUrl('images/food-pasta.jpg'),
     caption: 'Tinh hoa ẩm thực gia đình Ý từ những sợi mì tươi đến cơm nghệ tây sánh mịn.',
   },
   {
@@ -78,7 +79,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Tiramisu, Gelato & Espresso buổi sáng',
     category: 'Ẩm thực',
     location: 'Milan & Treviso',
-    image: '/images/food-dessert.jpg',
+    image: assetUrl('images/food-dessert.jpg'),
     caption: 'Nét ngọt ngào quyến rũ của văn hóa cà phê và tráng miệng nước Ý.',
   },
   {
@@ -86,7 +87,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Sắc đỏ Rosso Corsa Maranello',
     category: 'Siêu xe',
     location: 'Maranello, Emilia-Romagna',
-    image: '/images/supercar-ferrari.jpg',
+    image: assetUrl('images/supercar-ferrari.jpg'),
     caption: 'Di sản tốc độ F1 và những cỗ máy V12 làm say đắm giới mộ điệu.',
   },
   {
@@ -94,7 +95,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Thiết kế góc cạnh Sant’Agata Bolognese',
     category: 'Siêu xe',
     location: 'Bologna, Emilia-Romagna',
-    image: '/images/supercar-lambo.jpg',
+    image: assetUrl('images/supercar-lambo.jpg'),
     caption: 'Ngôn ngữ hình khối sắc bén lấy cảm hứng từ tiêm kích tàng hình.',
   },
   {
@@ -102,7 +103,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Nghệ thuật sợi Carbon-Titan thủ công',
     category: 'Siêu xe',
     location: 'Modena, Emilia-Romagna',
-    image: '/images/supercar-pagani.jpg',
+    image: assetUrl('images/supercar-pagani.jpg'),
     caption: 'Sự giao thoa giữa cơ khí siêu xe và điêu khắc nghệ thuật Phục Hưng.',
   },
   {
@@ -110,7 +111,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Thương xá Galleria Vittorio Emanuele II',
     category: 'Văn hóa & Thời trang',
     location: 'Milan, Lombardy',
-    image: '/images/fashion-milan.jpg',
+    image: assetUrl('images/fashion-milan.jpg'),
     caption: 'Thánh đường mua sắm và phong cách haute couture giữa trung tâm Milan.',
   },
   {
@@ -118,7 +119,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Di sản Khoa học Phục Hưng Ý',
     category: 'Văn hóa & Thời trang',
     location: 'Florence & Padua',
-    image: '/images/science-renaissance.jpg',
+    image: assetUrl('images/science-renaissance.jpg'),
     caption: 'Từ kính thiên văn của Galileo đến những bản phác thảo vượt thời đại của Da Vinci.',
   },
 ];

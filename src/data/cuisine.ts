@@ -1,3 +1,4 @@
+import { assetUrl } from '../lib/assets';
 import type { DishItem } from '../types/italy';
 
 export const CUISINE_DISHES: DishItem[] = [
@@ -5,7 +6,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'pizza-napoli',
     name: 'Pizza Napoli',
     origin: 'Naples (Napoli), vùng Campania',
-    image: '/images/food-pizza.jpg',
+    image: assetUrl('images/food-pizza.jpg'),
     ingredients: [
       'Bột mì ủ men tự nhiên 24–48 giờ',
       'Cà chua San Marzano vùng núi lửa Vesuvius',
@@ -21,7 +22,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'pasta',
     name: 'Pasta',
     origin: 'Toàn nước Ý (hơn 350 hình dáng khác nhau)',
-    image: '/images/food-pasta.jpg',
+    image: assetUrl('images/food-pasta.jpg'),
     ingredients: [
       'Bột lúa mì cứng Semolina',
       'Trứng gà tươi (với pasta vùng Bắc Ý)',
@@ -37,7 +38,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'lasagna',
     name: 'Lasagna',
     origin: 'Bologna, vùng Emilia-Romagna',
-    image: '/images/food-pasta.jpg',
+    image: assetUrl('images/food-pasta.jpg'),
     ingredients: [
       'Lá mì phẳng tươi (thường pha rau chân vịt xanh)',
       'Sốt thịt bò hầm chậm Ragù alla Bolognese',
@@ -53,7 +54,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'risotto',
     name: 'Risotto',
     origin: 'Milan & Đồng bằng sông Po (Bắc Ý)',
-    image: '/images/food-pasta.jpg',
+    image: assetUrl('images/food-pasta.jpg'),
     ingredients: [
       'Gạo hạt tròn giàu tinh bột (Arborio hoặc Carnaroli)',
       'Nước dùng hầm nóng chan từng muôi',
@@ -69,7 +70,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'gelato',
     name: 'Gelato',
     origin: 'Florence, thời kỳ Phục Hưng',
-    image: '/images/food-dessert.jpg',
+    image: assetUrl('images/food-dessert.jpg'),
     ingredients: [
       'Sữa tươi nguyên kem (tỷ lệ kem béo ít hơn kem Mỹ)',
       'Hạt dẻ cười Bronte (Sicily), phỉ Piedmont hoặc trái cây theo mùa',
@@ -84,7 +85,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'tiramisu',
     name: 'Tiramisu',
     origin: 'Treviso, vùng Veneto',
-    image: '/images/food-dessert.jpg',
+    image: assetUrl('images/food-dessert.jpg'),
     ingredients: [
       'Bánh quy Savoiardi (Ladyfingers)',
       'Cà phê Espresso đậm đặc mới pha',
@@ -100,7 +101,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'espresso',
     name: 'Espresso & Văn hóa Cà phê Ý',
     origin: 'Turin & Milan (cuối thế kỷ XIX)',
-    image: '/images/food-dessert.jpg',
+    image: assetUrl('images/food-dessert.jpg'),
     ingredients: [
       'Hạt cà phê rang vừa đến đậm kiểu Ý',
       'Nước tinh khiết nén ở áp suất 9 bar, nhiệt độ ~90°C',

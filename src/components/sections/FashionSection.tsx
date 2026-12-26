@@ -1,5 +1,6 @@
 import { Headphones, Scissors, Sparkles } from 'lucide-react';
 import { FASHION_HOUSES, ITALIAN_FASHION_TRENDS } from '../../data/fashion';
+import { assetUrl } from '../../lib/assets';
 
 interface FashionSectionProps {
   onNarrate: (stopId: string) => void;
@@ -37,7 +38,7 @@ export function FashionSection({ onNarrate }: FashionSectionProps) {
         <div className="mt-8 grid overflow-hidden rounded-3xl border border-stone-200 bg-[#FAF8F5] lg:grid-cols-12">
           <div className="h-72 lg:col-span-5 lg:h-auto">
             <img
-              src="/images/fashion-milan.jpg"
+              src={assetUrl('images/fashion-milan.jpg')}
               alt="Thương xá Galleria Vittorio Emanuele II ở Milan"
               className="h-full w-full object-cover"
             />

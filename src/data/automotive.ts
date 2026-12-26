@@ -1,3 +1,4 @@
+import { assetUrl } from '../lib/assets';
 import type { AutomotiveBrand } from '../types/italy';
 
 export const AUTOMOTIVE_BRANDS: AutomotiveBrand[] = [
@@ -28,7 +29,7 @@ export const AUTOMOTIVE_BRANDS: AutomotiveBrand[] = [
     globalImpact:
       'Định hình khái niệm "siêu xe thể thao thuần chủng", phổ cập công nghệ lẫy chuyển số trên vô-lăng và khí động học từ đường đua F1 ra xe thương mại.',
     accentColor: '#CD212A',
-    image: '/images/supercar-ferrari.jpg',
+    image: assetUrl('images/supercar-ferrari.jpg'),
     stats: {
       topSpeed: '350+ km/h',
       power: '830–1.000 mã lực',
@@ -65,7 +66,7 @@ export const AUTOMOTIVE_BRANDS: AutomotiveBrand[] = [
     globalImpact:
       'Đặt nền móng cho bố cục siêu xe động cơ đặt giữa (Mid-engine) từ mẫu Miura và cách mạng hóa ngôn ngữ thiết kế hình khối sắc lẹm.',
     accentColor: '#EAB308',
-    image: '/images/supercar-lambo.jpg',
+    image: assetUrl('images/supercar-lambo.jpg'),
     stats: {
       topSpeed: '350+ km/h',
       power: '1.015 mã lực (Revuelto)',
@@ -101,7 +102,7 @@ export const AUTOMOTIVE_BRANDS: AutomotiveBrand[] = [
     globalImpact:
       'Đưa phân khúc Hypercar chế tác thủ công số lượng cực giới hạn lên tầm nghệ thuật sưu tầm, tiên phong ứng dụng vật liệu composite lai titan.',
     accentColor: '#94A3B8',
-    image: '/images/supercar-pagani.jpg',
+    image: assetUrl('images/supercar-pagani.jpg'),
     stats: {
       topSpeed: '370+ km/h',
       power: '852–864 mã lực',
@@ -138,7 +139,7 @@ export const AUTOMOTIVE_BRANDS: AutomotiveBrand[] = [
     globalImpact:
       'Khai sinh phân khúc sedan thể thao hạng sang với mẫu Quattroporte (1963) và truyền bá nghệ thuật chế tạo xe Gran Turismo thanh lịch.',
     accentColor: '#38BDF8',
-    image: '/images/supercar-maserati.jpg',
+    image: assetUrl('images/supercar-maserati.jpg'),
     stats: {
       topSpeed: '325 km/h',
       power: '630 mã lực (MC20)',
@@ -175,7 +176,7 @@ export const AUTOMOTIVE_BRANDS: AutomotiveBrand[] = [
     globalImpact:
       'Nhà vô địch F1 đầu tiên của nhân loại (1950) và bệ phóng cho nhiều nhà thiết kế huyền thoại Ý như Pininfarina, Bertone, Zagato.',
     accentColor: '#EF4444',
-    image: '/images/supercar-alfa.jpg',
+    image: assetUrl('images/supercar-alfa.jpg'),
     stats: {
       topSpeed: '333 km/h',
       power: '520–620 mã lực',
@@ -212,7 +213,7 @@ export const AUTOMOTIVE_BRANDS: AutomotiveBrand[] = [
     globalImpact:
       'Định nghĩa lại thẩm mỹ mô tô thể thao thế kỷ XXI và thống trị nhiều mùa giải MotoGP liên tiếp nhờ công nghệ khí động học tiên phong.',
     accentColor: '#DC2626',
-    image: '/images/supercar-ducati.jpg',
+    image: assetUrl('images/supercar-ducati.jpg'),
     stats: {
       topSpeed: '310+ km/h',
       power: '215–240 mã lực / 172 kg',
