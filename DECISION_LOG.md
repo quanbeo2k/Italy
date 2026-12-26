@@ -66,7 +66,7 @@ Tài liệu ghi lại toàn bộ các quyết định kỹ thuật, kiến trúc
   - *Vercel / Netlify CLI*: Máy hiện chưa cài CLI và chưa đăng nhập tài khoản dịch vụ thứ ba.
 - **Lý do chọn GitHub Pages:**
   1. Repository đã được host sẵn tại `https://github.com/quanbeo2k/Italy.git`, nên GitHub Pages cung cấp link công khai cố định, miễn phí, HTTPS tự động tại **`https://quanbeo2k.github.io/Italy/`**.
-  2. Mỗi lần cập nhật code trên `main`, GitHub Actions tự động chạy toàn bộ unit/component test rồi mới publish bản build mới, đảm bảo link gửi cho bạn bè luôn ổn định.
+  2. Mỗi lần cập nhật code trên `main`, GitHub Actions tự động chạy toàn bộ unit/component test, typecheck, build với `VITE_BASE_PATH=/Italy/`, rồi đẩy trực tiếp `dist/` sang nhánh `gh-pages` để đồng bộ với cấu hình *Deploy from a branch (`gh-pages`)* của repository (tránh lỗi `actions/deploy-pages` không tương thích khi nguồn Pages đang đặt theo nhánh).
 
 ---
 
