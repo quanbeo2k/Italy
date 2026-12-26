@@ -70,7 +70,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'gelato',
     name: 'Gelato',
     origin: 'Florence, thời kỳ Phục Hưng',
-    image: assetUrl('images/food-dessert.jpg'),
+    image: assetUrl('images/food-gelato.jpg'),
     ingredients: [
       'Sữa tươi nguyên kem (tỷ lệ kem béo ít hơn kem Mỹ)',
       'Hạt dẻ cười Bronte (Sicily), phỉ Piedmont hoặc trái cây theo mùa',
@@ -85,7 +85,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'tiramisu',
     name: 'Tiramisu',
     origin: 'Treviso, vùng Veneto',
-    image: assetUrl('images/food-dessert.jpg'),
+    image: assetUrl('images/food-tiramisu.jpg'),
     ingredients: [
       'Bánh quy Savoiardi (Ladyfingers)',
       'Cà phê Espresso đậm đặc mới pha',
@@ -101,7 +101,7 @@ export const CUISINE_DISHES: DishItem[] = [
     id: 'espresso',
     name: 'Espresso & Văn hóa Cà phê Ý',
     origin: 'Turin & Milan (cuối thế kỷ XIX)',
-    image: assetUrl('images/food-dessert.jpg'),
+    image: assetUrl('images/food-espresso.jpg'),
     ingredients: [
       'Hạt cà phê rang vừa đến đậm kiểu Ý',
       'Nước tinh khiết nén ở áp suất 9 bar, nhiệt độ ~90°C',

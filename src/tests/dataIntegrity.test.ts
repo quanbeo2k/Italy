@@ -17,6 +17,11 @@ describe('CIAO ITALIA dataset integrity', () => {
       expect(dish.story.length).toBeGreaterThan(60);
       expect(dish.ingredients.length).toBeGreaterThanOrEqual(3);
     }
+
+    const dessertImages = ['gelato', 'tiramisu', 'espresso'].map(
+      (id) => CUISINE_DISHES.find((d) => d.id === id)?.image
+    );
+    expect(new Set(dessertImages).size).toBe(3);
   });
 
   it('includes all 7 required landmarks linked to map locations', () => {
