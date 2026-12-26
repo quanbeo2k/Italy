@@ -5,6 +5,7 @@ import {
   SCIENCE_FIGURES,
 } from '../../data/science';
 import { assetUrl } from '../../lib/assets';
+import { ImageCredit } from '../ImageCredit';
 
 interface ScienceSectionProps {
   onNarrate: (stopId: string) => void;
@@ -43,10 +44,13 @@ export function ScienceSection({ onNarrate }: ScienceSectionProps) {
           <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm lg:col-span-5">
             <img
               src={assetUrl('images/science-renaissance.jpg')}
-              alt="Kính thiên văn và bản thảo khoa học thời Phục Hưng Ý"
-              className="h-64 w-full object-cover sm:h-72"
+              alt="Chân dung Galileo Galilei (Justus Sustermans, 1636)"
+              className="h-64 w-full object-cover object-top sm:h-72"
             />
-            <div className="p-6">
+            <div className="px-6 pt-3">
+              <ImageCredit imagePath="images/science-renaissance.jpg" />
+            </div>
+            <div className="p-6 pt-3">
               <p className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#8F6D19] uppercase">
                 <Rocket className="h-4 w-4" />
                 Công nghệ & Công nghiệp Hiện đại

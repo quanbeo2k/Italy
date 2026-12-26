@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Compass, Headphones, MapPin, Sparkles } from 'lucide-react';
 import { assetUrl } from '../lib/assets';
+import { ImageCredit } from './ImageCredit';
 
 interface HeroSectionProps {
   onStartJourney: () => void;
@@ -20,10 +21,13 @@ export function HeroSection({
       <div className="absolute inset-0">
         <img
           src={assetUrl('images/hero-italy.jpg')}
-          alt="Toàn cảnh nước Ý trong ánh hoàng hôn rực rỡ"
+          alt="Quảng trường La Mã (Roman Forum), Rome"
           className="h-full w-full object-cover object-center opacity-70"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B0D10]/75 via-[#0B0D10]/45 to-[#0B0D10]/90" />
+        <div className="absolute right-4 bottom-3 z-10">
+          <ImageCredit imagePath="images/hero-italy.jpg" dark />
+        </div>
       </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">

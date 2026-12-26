@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Headphones, MapPin, UtensilsCrossed } from 'lucide-react';
 import { CUISINE_DISHES } from '../../data/cuisine';
 import { DidYouKnowBox } from '../DidYouKnowBox';
+import { ImageCredit } from '../ImageCredit';
 
 interface CuisineSectionProps {
   selectedDishId?: string;
@@ -112,6 +113,9 @@ export function CuisineSection({
               <p className="mt-5 text-sm leading-relaxed text-stone-700 sm:text-base">
                 {activeDish.story}
               </p>
+              <div className="mt-3">
+                <ImageCredit imagePath={activeDish.image} />
+              </div>
             </div>
 
             <div className="mt-6">

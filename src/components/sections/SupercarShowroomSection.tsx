@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Award, Cpu, Flame, Gauge, Headphones, ShieldCheck } from 'lucide-react';
 import type { AutomotiveBrand } from '../../types/italy';
+import { ImageCredit } from '../ImageCredit';
 
 interface SupercarShowroomSectionProps {
   brands: AutomotiveBrand[];
@@ -135,7 +136,10 @@ export function SupercarShowroomSection({
             </div>
 
             {/* Key Performance Specs */}
-            <div className="mt-5 grid grid-cols-3 gap-3">
+            <div className="mt-2">
+              <ImageCredit imagePath={activeBrand.image} dark />
+            </div>
+            <div className="mt-4 grid grid-cols-3 gap-3">
               <div className="rounded-2xl border border-white/10 bg-[#0B0D10]/80 p-3.5">
                 <p className="text-[11px] text-stone-400">Vận tốc tối đa</p>
                 <p className="mt-1 text-sm font-bold text-[#E8D59B] sm:text-base">

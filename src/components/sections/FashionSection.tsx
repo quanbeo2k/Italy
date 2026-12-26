@@ -1,6 +1,7 @@
 import { Headphones, Scissors, Sparkles } from 'lucide-react';
 import { FASHION_HOUSES, ITALIAN_FASHION_TRENDS } from '../../data/fashion';
 import { assetUrl } from '../../lib/assets';
+import { ImageCredit } from '../ImageCredit';
 
 interface FashionSectionProps {
   onNarrate: (stopId: string) => void;
@@ -36,12 +37,15 @@ export function FashionSection({ onNarrate }: FashionSectionProps) {
 
         {/* Milan Capital Feature Banner */}
         <div className="mt-8 grid overflow-hidden rounded-3xl border border-stone-200 bg-[#FAF8F5] lg:grid-cols-12">
-          <div className="h-72 lg:col-span-5 lg:h-auto">
+          <div className="flex flex-col justify-between bg-[#0B0D10] lg:col-span-5">
             <img
               src={assetUrl('images/fashion-milan.jpg')}
               alt="Thương xá Galleria Vittorio Emanuele II ở Milan"
-              className="h-full w-full object-cover"
+              className="h-72 w-full flex-1 object-cover lg:h-full"
             />
+            <div className="px-4 py-2">
+              <ImageCredit imagePath="images/fashion-milan.jpg" dark />
+            </div>
           </div>
           <div className="p-6 sm:p-8 lg:col-span-7">
             <p className="text-xs font-bold tracking-widest text-[#CD212A] uppercase">

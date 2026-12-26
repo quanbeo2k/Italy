@@ -1,6 +1,7 @@
 import { Headphones, Music, Palette } from 'lucide-react';
 import { CULTURE_ASPECTS } from '../../data/culturePeople';
 import { DidYouKnowBox } from '../DidYouKnowBox';
+import { ImageCredit } from '../ImageCredit';
 
 interface CulturePeopleSectionProps {
   onNarrate: (stopId: string) => void;
@@ -57,6 +58,11 @@ export function CulturePeopleSection({
               )}
 
               <div className="p-6">
+                {aspect.image && (
+                  <div className="mb-2">
+                    <ImageCredit imagePath={aspect.image} />
+                  </div>
+                )}
                 <h3 className="font-display text-2xl font-bold text-[#1A1A1A]">
                   {aspect.title}
                 </h3>

@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { Camera, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/gallery';
 import { useModalDialog } from '../hooks/useModalDialog';
+import { ImageCredit } from './ImageCredit';
 import type { GalleryItem } from '../types/italy';
 
 const GALLERY_CATEGORIES = [
@@ -87,31 +88,38 @@ export function GallerySection() {
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, idx) => (
-            <button
+            <article
               key={item.id}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-xs"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs"
             >
-              <div className="aspect-[16/10] overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+              <button
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className="flex-1 cursor-pointer text-left"
+              >
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="px-4 pt-4 pb-2">
+                  <span className="text-[11px] font-semibold text-[#008C45]">
+                    {item.category} • {item.location}
+                  </span>
+                  <h3 className="font-display mt-1 text-lg font-bold text-[#1A1A1A]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-xs text-stone-600">
+                    {item.caption}
+                  </p>
+                </div>
+              </button>
+              <div className="px-4 pb-4">
+                <ImageCredit imagePath={item.image} />
               </div>
-              <div className="p-4">
-                <span className="text-[11px] font-semibold text-[#008C45]">
-                  {item.category} • {item.location}
-                </span>
-                <h3 className="font-display mt-1 text-lg font-bold text-[#1A1A1A]">
-                  {item.title}
-                </h3>
-                <p className="mt-1 line-clamp-2 text-xs text-stone-600">
-                  {item.caption}
-                </p>
-              </div>
-            </button>
+            </article>
           ))}
         </div>
       </div>
@@ -161,7 +169,10 @@ export function GallerySection() {
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-stone-300">{activeItem.caption}</p>
+              <div>
+                <p className="text-sm text-stone-300">{activeItem.caption}</p>
+                <ImageCredit imagePath={activeItem.image} dark className="mt-1" />
+              </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"

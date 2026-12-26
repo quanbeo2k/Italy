@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { Compass, Headphones, MapPin, Navigation } from 'lucide-react';
 import type { ChapterId, ItalyLocation } from '../types/italy';
+import { ImageCredit } from './ImageCredit';
 
 interface InteractiveMapSectionProps {
   locations: ItalyLocation[];
@@ -240,6 +241,9 @@ export function InteractiveMapSection({
                   Tọa độ: {selectedLocation.lat.toFixed(4)}° N,{' '}
                   {selectedLocation.lng.toFixed(4)}° E
                 </p>
+                <div className="mt-1.5">
+                  <ImageCredit imagePath={selectedLocation.image} />
+                </div>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3">

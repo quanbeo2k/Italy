@@ -38,13 +38,15 @@ Tài liệu ghi lại toàn bộ các quyết định kỹ thuật, kiến trúc
 
 ---
 
-## 4. Nguồn hình ảnh: Lưu cục bộ trong `public/images/` + `assetUrl()`
+## 4. Nguồn hình ảnh: 100% Ảnh chụp thật Wikimedia Commons có trích dẫn nguồn (`public/images/` + `src/data/imageSources.ts`)
 
-- **Lựa chọn:** Lưu 18 ảnh chất lượng cao trực tiếp trong `public/images/` (kết hợp ảnh sinh chuyên đề và ảnh tư liệu chuẩn hóa từ Wikimedia Commons/Wikipedia cho *Venice, Ferrari, Maserati, Alfa Romeo, Ducati*), truy xuất qua hàm `assetUrl()` dựa trên `import.meta.env.BASE_URL`.
-- **Phương án thay thế đã cân nhắc:** Gắn link URL ảnh trực tiếp từ Unsplash hoặc blog du lịch ngoài.
-- **Lý do chọn:**
-  1. Link ảnh ngoài thường bị hotlink protection, đổi URL hoặc chậm khi nhiều người cùng mở link. Lưu trong `public/images/` đảm bảo tỷ lệ tải thành công 100% cùng gói tĩnh.
-  2. Sử dụng `assetUrl()` với `VITE_BASE_PATH=/Italy/` giúp ảnh hiển thị chính xác cả ở môi trường cục bộ (`/images/...`) lẫn khi publish dưới subpath GitHub Pages (`/Italy/images/...`).
+- **Lựa chọn:** Thay thế toàn bộ ảnh AI ban đầu bằng **22 ảnh chụp thực tế & tư liệu lịch sử** tải từ **Wikimedia Commons / Wikipedia** (giấy phép mở Creative Commons / Public Domain), lưu cục bộ trong `public/images/` và hiển thị kèm thông tin **Tác giả + Giấy phép + Link gốc Wikimedia Commons** qua component `ImageCredit` và danh mục nguồn ở Footer.
+- **Phương án thay thế đã cân nhắc:**
+  - *Lấy ảnh từ `durlandphotoart.com` hoặc `istockphoto.com`*: `durlandphotoart.com` ghi rõ bản quyền thương mại *Copyright Sven Durland Photography* (bán ảnh in nghệ thuật), còn `istockphoto.com` là kho ảnh trả phí/có watermark, không được phép sao chép miễn phí.
+  - *Giữ ảnh AI tạo sẵn*: Không đạt yêu cầu bài thuyết trình học đường cần ảnh thực tế có nguồn gốc rõ ràng.
+- **Lý do chọn Wikimedia Commons:**
+  1. Toàn bộ 22 bức ảnh đều là ảnh chụp thật (hoặc tranh chân dung lịch sử Galileo 1636 thuộc Phạm vi Công cộng) có tác giả, giấy phép CC BY / CC BY-SA / Public Domain và link kiểm chứng công khai.
+  2. Lưu cục bộ trong `public/images/` kết hợp `assetUrl()` giúp ảnh tải nhanh tức thì dưới subpath `/Italy/` mà vẫn giữ trọn trích dẫn nguồn ở mỗi thẻ ảnh và ở Footer.
 
 ---
 

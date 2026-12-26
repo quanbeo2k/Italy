@@ -1,5 +1,6 @@
 import { Compass, Headphones, MapPin } from 'lucide-react';
 import { LANDMARKS } from '../../data/landmarks';
+import { ImageCredit } from '../ImageCredit';
 
 interface LandmarksSectionProps {
   onFocusMapLocation: (mapLocationId: string) => void;
@@ -77,6 +78,9 @@ export function LandmarksSection({
                   <p className="mt-3 rounded-xl bg-[#FAF3E0] p-3 text-xs leading-relaxed text-[#5C450E]">
                     <strong>Điều thú vị:</strong> {landmark.funFact}
                   </p>
+                  <div className="mt-2.5">
+                    <ImageCredit imagePath={landmark.image} />
+                  </div>
                 </div>
 
                 <div className="mt-5 flex flex-wrap gap-2.5">

@@ -4,6 +4,9 @@ import { AUTOMOTIVE_BRANDS } from '../data/automotive';
 import { FASHION_HOUSES } from '../data/fashion';
 import { TOUR_STOPS } from '../data/tourStops';
 import { QUIZ_QUESTIONS } from '../data/quiz';
+import { GALLERY_ITEMS } from '../data/gallery';
+import { CULTURE_ASPECTS } from '../data/culturePeople';
+import { getImageSource } from '../data/imageSources';
 import { SEARCH_INDEX } from '../data/searchIndex';
 
 describe('CIAO ITALIA dataset integrity', () => {
@@ -52,5 +55,26 @@ describe('CIAO ITALIA dataset integrity', () => {
     expect(TOUR_STOPS[0].script).toMatch(/Xin chào mọi người/i);
     expect(QUIZ_QUESTIONS).toHaveLength(10);
     expect(SEARCH_INDEX.length).toBeGreaterThanOrEqual(30);
+  });
+
+  it('provides verified Wikimedia Commons author, license, and URL for every image', () => {
+    const allImagePaths = new Set<string>([
+      'images/hero-italy.jpg',
+      'images/fashion-milan.jpg',
+      'images/science-renaissance.jpg',
+      ...CUISINE_DISHES.map((d) => d.image),
+      ...LANDMARKS.map((l) => l.image),
+      ...AUTOMOTIVE_BRANDS.map((b) => b.image),
+      ...GALLERY_ITEMS.map((g) => g.image),
+      ...CULTURE_ASPECTS.map((c) => c.image).filter((x): x is string => Boolean(x)),
+    ]);
+
+    for (const imgPath of allImagePaths) {
+      const source = getImageSource(imgPath);
+      expect(source, `Missing source citation for ${imgPath}`).toBeDefined();
+      expect(source!.author.length).toBeGreaterThan(1);
+      expect(source!.license.length).toBeGreaterThan(1);
+      expect(source!.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    }
   });
 });
