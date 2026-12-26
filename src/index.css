@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-italy-green: #008C45;
+  --color-italy-ivory: #FAF8F5;
+  --color-italy-red: #CD212A;
+  --color-champagne: #C9A84C;
+  --color-champagne-light: #E8D59B;
+  --color-obsidian: #0B0D10;
+  --color-obsidian-card: #14181F;
+  --color-espresso: #2B211B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF8F5;
+    color: #1A1A1A;
+    scroll-padding-top: 5.5rem;
+    scrollbar-gutter: stable;
+  }
+
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Modern Web Guidance: modal dialog scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(11, 13, 16, 0.72);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Tricolor accent ribbon */
+.italy-tricolor-bar {
+  background: linear-gradient(90deg, #008C45 0%, #008C45 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #CD212A 66.66%, #CD212A 100%);
+}
+
+/* Subtle champagne sheen for luxury accents */
+.champagne-gradient-text {
+  background: linear-gradient(135deg, #E8D59B 0%, #C9A84C 50%, #9E7B23 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Leaflet map container overrides for crisp luxury framing */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #EAE5DC;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
