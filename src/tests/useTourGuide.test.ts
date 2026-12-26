@@ -1,8 +1,8 @@
 import { act, renderHook } from '@testing-library/react';
-import { useTourGuide } from '../hooks/useTourGuide';
+import { BUILTIN_VOICE_URI, useTourGuide } from '../hooks/useTourGuide';
 import { TOUR_STOPS } from '../data/tourStops';
 
-describe('useTourGuide lifecycle and TTS safety', () => {
+describe('useTourGuide lifecycle, built-in MP3 voice, and TTS safety', () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -12,15 +12,35 @@ describe('useTourGuide lifecycle and TTS safety', () => {
     vi.restoreAllMocks();
   });
 
-  it('does not cascade autoAdvance when no Vietnamese voice is available', () => {
-    const speakMock = vi.fn();
-    const cancelMock = vi.fn();
+  it('plays bundled Vietnamese MP3 narration by default even when browser speechSynthesis has no vi-VN voices', () => {
+    const playMock = vi.fn().mockResolvedValue(undefined);
+    const pauseMock = vi.fn();
+    const createdSrcs: string[] = [];
+
+    class MockAudio {
+      src = '';
+      playbackRate = 1;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor(src: string) {
+        this.src = src;
+        createdSrcs.push(src);
+      }
+      play = playMock;
+      pause = pauseMock;
+    }
+
+    Object.defineProperty(window, 'Audio', {
+      configurable: true,
+      writable: true,
+      value: MockAudio,
+    });
     Object.defineProperty(window, 'speechSynthesis', {
       configurable: true,
       value: {
         getVoices: () => [],
-        speak: speakMock,
-        cancel: cancelMock,
+        speak: vi.fn(),
+        cancel: vi.fn(),
         addEventListener: vi.fn(),
         removeEventListener: vi.fn(),
       },
@@ -29,45 +49,43 @@ describe('useTourGuide lifecycle and TTS safety', () => {
     const { result } = renderHook(() =>
       useTourGuide({ stops: TOUR_STOPS })
     );
+
+    expect(result.current.selectedVoiceURI).toBe(BUILTIN_VOICE_URI);
 
     act(() => {
       result.current.startTour();
     });
 
     expect(result.current.isOpen).toBe(true);
-    expect(result.current.currentStopIndex).toBe(0);
-    expect(speakMock).not.toHaveBeenCalled();
-    expect(result.current.isPlaying).toBe(false);
+    expect(result.current.isPlaying).toBe(true);
+    expect(createdSrcs[0]).toContain('/audio/voice/stop-welcome.mp3');
+    expect(playMock).toHaveBeenCalledTimes(1);
   });
 
   it('cancels pending autoAdvance timer when paused or closed before 450ms', () => {
-    const spokenUtterances: Array<{ onend?: () => void }> = [];
-    const speakMock = vi.fn((u: { onend?: () => void }) => {
-      spokenUtterances.push(u);
-    });
-    const cancelMock = vi.fn();
-    const viVoice = {
-      name: 'Microsoft HoaiMy Online (Natural)',
-      lang: 'vi-VN',
-      localService: false,
-      default: false,
-      voiceURI: 'hoaimy',
-    } as SpeechSynthesisVoice;
+    const instances: Array<{
+      onended: (() => void) | null;
+      pause: ReturnType<typeof vi.fn>;
+    }> = [];
 
-    Object.defineProperty(window, 'speechSynthesis', {
+    class MockAudio {
+      src = '';
+      playbackRate = 1;
+      onended: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      pause = vi.fn();
+      play = vi.fn().mockResolvedValue(undefined);
+      constructor(src: string) {
+        this.src = src;
+        instances.push(this);
+      }
+    }
+
+    Object.defineProperty(window, 'Audio', {
       configurable: true,
-      value: {
-        getVoices: () => [viVoice],
-        speak: speakMock,
-        cancel: cancelMock,
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      },
+      writable: true,
+      value: MockAudio,
     });
-    (window as unknown as { SpeechSynthesisUtterance: unknown }).SpeechSynthesisUtterance =
-      function MockUtterance(this: { text: string }, text: string) {
-        this.text = text;
-      };
 
     const { result } = renderHook(() =>
       useTourGuide({ stops: TOUR_STOPS })
@@ -76,16 +94,15 @@ describe('useTourGuide lifecycle and TTS safety', () => {
     act(() => {
       result.current.startTour();
     });
-    expect(spokenUtterances).toHaveLength(1);
+    expect(instances).toHaveLength(1);
 
-    // Simulate utterance finishing, then user closes tour within 450ms
     act(() => {
-      spokenUtterances[0].onend?.();
+      instances[0].onended?.();
       result.current.closeTour();
       vi.advanceTimersByTime(600);
     });
 
     expect(result.current.isOpen).toBe(false);
-    expect(spokenUtterances).toHaveLength(1);
+    expect(instances).toHaveLength(1);
   });
 });

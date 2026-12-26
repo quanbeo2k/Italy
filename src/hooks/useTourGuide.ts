@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { assetUrl } from '../lib/assets';
 import {
-  isOnlineVoice,
   selectPreferredVietnameseVoice,
   sortVietnameseVoices,
 } from '../lib/tts';
 import type { TourStop } from '../types/italy';
+
+export const BUILTIN_VOICE_URI = 'builtin-vi-studio';
 
 interface UseTourGuideOptions {
   stops: TourStop[];
@@ -18,7 +20,7 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
   const [autoAdvance, setAutoAdvance] = useState(true);
   const [speechRate, setSpeechRate] = useState(1);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [selectedVoiceURI, setSelectedVoiceURI] = useState('');
+  const [selectedVoiceURI, setSelectedVoiceURI] = useState(BUILTIN_VOICE_URI);
   const [transitionBanner, setTransitionBanner] = useState<TourStop | null>(
     null
   );
@@ -29,15 +31,20 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
     'SpeechSynthesisUtterance' in window &&
     typeof window.speechSynthesis.getVoices === 'function';
 
+  const audioSupported = typeof window !== 'undefined' && 'Audio' in window;
+
   const autoAdvanceRef = useRef(autoAdvance);
   autoAdvanceRef.current = autoAdvance;
 
   const isOpenRef = useRef(isOpen);
   isOpenRef.current = isOpen;
 
+  const speechRateRef = useRef(speechRate);
+  speechRateRef.current = speechRate;
+
   const autoAdvanceTimerRef = useRef<number | null>(null);
   const utteranceSeqRef = useRef(0);
-  const userPickedVoiceRef = useRef(false);
+  const voiceAudioRef = useRef<HTMLAudioElement | null>(null);
 
   const currentStop = stops[currentStopIndex] ?? stops[0];
 
@@ -48,7 +55,7 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
     }
   }, []);
 
-  // Discover online/local Vietnamese voices and auto-upgrade until user manually picks one
+  // Discover optional browser SpeechSynthesis Vietnamese voices
   useEffect(() => {
     if (!ttsSupported) return;
 
@@ -56,21 +63,6 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
       const allVoices = window.speechSynthesis.getVoices();
       const viVoices = sortVietnameseVoices(allVoices);
       setVoices(viVoices);
-      if (viVoices.length === 0) return;
-
-      const preferred = selectPreferredVietnameseVoice(allVoices);
-      if (!preferred) return;
-
-      setSelectedVoiceURI((currentURI) => {
-        if (userPickedVoiceRef.current && currentURI) {
-          return currentURI;
-        }
-        const currentVoice = viVoices.find((v) => v.voiceURI === currentURI);
-        if (!currentVoice || (!isOnlineVoice(currentVoice) && isOnlineVoice(preferred))) {
-          return preferred.voiceURI;
-        }
-        return currentURI || preferred.voiceURI;
-      });
     };
 
     loadVoices();
@@ -80,9 +72,22 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
     };
   }, [ttsSupported]);
 
+  // Apply playbackRate immediately to active MP3 audio when user changes speed
+  useEffect(() => {
+    if (voiceAudioRef.current) {
+      voiceAudioRef.current.playbackRate = speechRate;
+    }
+  }, [speechRate]);
+
   const stopSpeech = useCallback(() => {
     utteranceSeqRef.current += 1;
     clearAutoAdvanceTimer();
+    if (voiceAudioRef.current) {
+      voiceAudioRef.current.onended = null;
+      voiceAudioRef.current.onerror = null;
+      voiceAudioRef.current.pause();
+      voiceAudioRef.current = null;
+    }
     if (ttsSupported) {
       window.speechSynthesis.cancel();
     }
@@ -91,27 +96,84 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
 
   const speakStopRef = useRef<(stop: TourStop, stopIdx: number) => void>(() => {});
 
+  const scheduleNextStop = useCallback(
+    (mySeq: number, stopIdx: number) => {
+      if (!autoAdvanceRef.current || !isOpenRef.current) return;
+      const nextIdx = stopIdx + 1;
+      if (nextIdx >= stops.length) return;
+
+      autoAdvanceTimerRef.current = window.setTimeout(() => {
+        autoAdvanceTimerRef.current = null;
+        if (utteranceSeqRef.current !== mySeq || !isOpenRef.current) {
+          return;
+        }
+        const nextStop = stops[nextIdx];
+        setCurrentStopIndex(nextIdx);
+        setTransitionBanner(nextStop);
+        onNavigateToStop?.(nextStop);
+        speakStopRef.current(nextStop, nextIdx);
+      }, 450);
+    },
+    [stops, onNavigateToStop]
+  );
+
   const speakStop = useCallback(
     (stop: TourStop, stopIdx: number) => {
       utteranceSeqRef.current += 1;
       const mySeq = utteranceSeqRef.current;
       clearAutoAdvanceTimer();
 
+      if (voiceAudioRef.current) {
+        voiceAudioRef.current.onended = null;
+        voiceAudioRef.current.onerror = null;
+        voiceAudioRef.current.pause();
+        voiceAudioRef.current = null;
+      }
+      if (ttsSupported) {
+        window.speechSynthesis.cancel();
+      }
+
+      // Primary path: Built-in bundled Vietnamese MP3 voice (works on every browser/OS)
+      if (selectedVoiceURI === BUILTIN_VOICE_URI && audioSupported) {
+        const audio = new window.Audio(assetUrl(`audio/voice/${stop.id}.mp3`));
+        audio.playbackRate = speechRateRef.current;
+
+        audio.onended = () => {
+          if (utteranceSeqRef.current !== mySeq) return;
+          setIsPlaying(false);
+          scheduleNextStop(mySeq, stopIdx);
+        };
+        audio.onerror = () => {
+          if (utteranceSeqRef.current !== mySeq) return;
+          setIsPlaying(false);
+        };
+
+        voiceAudioRef.current = audio;
+        setIsPlaying(true);
+        const playResult = audio.play();
+        if (playResult && typeof playResult.catch === 'function') {
+          playResult.catch(() => {
+            if (utteranceSeqRef.current !== mySeq) return;
+            setIsPlaying(false);
+          });
+        }
+        return;
+      }
+
+      // Secondary path: Browser Web Speech API Vietnamese voice
       const liveVoices = ttsSupported
         ? sortVietnameseVoices(window.speechSynthesis.getVoices())
         : [];
       const activeVoices = voices.length > 0 ? voices : liveVoices;
 
-      // Guard against missing Vietnamese voices so autoAdvance does not cascade silently
       if (!ttsSupported || activeVoices.length === 0) {
         setIsPlaying(false);
         return;
       }
 
-      window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(stop.script);
       utterance.lang = 'vi-VN';
-      utterance.rate = speechRate;
+      utterance.rate = speechRateRef.current;
 
       const chosen =
         activeVoices.find((v) => v.voiceURI === selectedVoiceURI) ??
@@ -128,22 +190,7 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
       utterance.onend = () => {
         if (utteranceSeqRef.current !== mySeq) return;
         setIsPlaying(false);
-        if (autoAdvanceRef.current && isOpenRef.current) {
-          const nextIdx = stopIdx + 1;
-          if (nextIdx < stops.length) {
-            autoAdvanceTimerRef.current = window.setTimeout(() => {
-              autoAdvanceTimerRef.current = null;
-              if (utteranceSeqRef.current !== mySeq || !isOpenRef.current) {
-                return;
-              }
-              const nextStop = stops[nextIdx];
-              setCurrentStopIndex(nextIdx);
-              setTransitionBanner(nextStop);
-              onNavigateToStop?.(nextStop);
-              speakStopRef.current(nextStop, nextIdx);
-            }, 450);
-          }
-        }
+        scheduleNextStop(mySeq, stopIdx);
       };
       utterance.onerror = () => {
         if (utteranceSeqRef.current !== mySeq) return;
@@ -154,13 +201,12 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
       window.speechSynthesis.speak(utterance);
     },
     [
-      ttsSupported,
       clearAutoAdvanceTimer,
-      voices,
-      speechRate,
+      ttsSupported,
       selectedVoiceURI,
-      stops,
-      onNavigateToStop,
+      audioSupported,
+      voices,
+      scheduleNextStop,
     ]
   );
 
@@ -173,11 +219,15 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
     return () => window.clearTimeout(timer);
   }, [transitionBanner]);
 
-  // Cancel speech and timers on unmount
+  // Cancel speech, audio, and timers on unmount
   useEffect(() => {
     return () => {
       utteranceSeqRef.current += 1;
       clearAutoAdvanceTimer();
+      if (voiceAudioRef.current) {
+        voiceAudioRef.current.pause();
+        voiceAudioRef.current = null;
+      }
       if (ttsSupported) {
         window.speechSynthesis.cancel();
       }
@@ -254,10 +304,15 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
     goToStop(prevIdx, isPlaying);
   }, [currentStopIndex, stops.length, goToStop, isPlaying]);
 
-  const handleChangeVoice = useCallback((voiceURI: string) => {
-    userPickedVoiceRef.current = true;
-    setSelectedVoiceURI(voiceURI);
-  }, []);
+  const handleChangeVoice = useCallback(
+    (voiceURI: string) => {
+      setSelectedVoiceURI(voiceURI);
+      if (isPlaying) {
+        stopSpeech();
+      }
+    },
+    [isPlaying, stopSpeech]
+  );
 
   return {
     isOpen,
@@ -268,7 +323,7 @@ export function useTourGuide({ stops, onNavigateToStop }: UseTourGuideOptions) {
     speechRate,
     voices,
     selectedVoiceURI,
-    ttsSupported,
+    ttsSupported: true,
     transitionBanner,
     startTour,
     toggleOpen,

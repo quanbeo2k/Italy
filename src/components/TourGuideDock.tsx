@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { isOnlineVoice } from '../lib/tts';
+import { BUILTIN_VOICE_URI } from '../hooks/useTourGuide';
 import type { TourStop } from '../types/italy';
 
 interface TourGuideDockProps {
@@ -136,11 +137,12 @@ export function TourGuideDock({
               {currentStop.script}
             </p>
 
-            {(!ttsSupported || voices.length === 0) && (
+            {selectedVoiceURI !== BUILTIN_VOICE_URI &&
+              (!ttsSupported || voices.length === 0) && (
               <p className="mt-2 text-xs text-amber-300/90">
                 Lưu ý: Trình duyệt chưa hỗ trợ giọng đọc tiếng Việt tự động hoặc
-                chưa tải xong giọng Online — bạn vẫn có thể đọc trực tiếp kịch
-                bản hướng dẫn viên phía trên.
+                chưa tải xong giọng Online — bạn có thể chọn lại “🎙️ Giọng Tiếng
+                Việt (Có sẵn)” hoặc đọc trực tiếp kịch bản phía trên.
               </p>
             )}
 
@@ -204,24 +206,25 @@ export function TourGuideDock({
                   </select>
                 </label>
 
-                {voices.length > 0 && (
-                  <label className="flex items-center gap-1.5">
-                    <Volume2 className="h-3.5 w-3.5 text-[#E8D59B]" />
-                    <select
-                      aria-label="Chọn giọng đọc tiếng Việt"
-                      value={selectedVoiceURI}
-                      onChange={(e) => onChangeVoice(e.target.value)}
-                      className="max-w-[175px] rounded-lg border border-white/15 bg-[#14181F] px-2 py-1 text-xs text-stone-100"
-                    >
-                      {voices.map((v) => (
-                        <option key={v.voiceURI} value={v.voiceURI}>
-                          {isOnlineVoice(v) ? '🌐 Online: ' : ''}
-                          {v.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                )}
+                <label className="flex items-center gap-1.5">
+                  <Volume2 className="h-3.5 w-3.5 text-[#E8D59B]" />
+                  <select
+                    aria-label="Chọn giọng đọc tiếng Việt"
+                    value={selectedVoiceURI || BUILTIN_VOICE_URI}
+                    onChange={(e) => onChangeVoice(e.target.value)}
+                    className="max-w-[195px] rounded-lg border border-white/15 bg-[#14181F] px-2 py-1 text-xs text-stone-100"
+                  >
+                    <option value={BUILTIN_VOICE_URI}>
+                      🎙️ Giọng Tiếng Việt (Có sẵn)
+                    </option>
+                    {voices.map((v) => (
+                      <option key={v.voiceURI} value={v.voiceURI}>
+                        {isOnlineVoice(v) ? '🌐 Online: ' : ''}
+                        {v.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
                 <label className="flex items-center gap-1.5">
                   <span className="text-stone-400">Tốc độ:</span>

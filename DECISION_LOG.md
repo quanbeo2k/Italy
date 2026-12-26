@@ -27,15 +27,14 @@ Tài liệu ghi lại toàn bộ các quyết định kỹ thuật, kiến trúc
 
 ---
 
-## 3. Chế độ Hướng dẫn viên (Tour Guide Mode): Web Speech API ưu tiên giọng Online + Teleprompter
+## 3. Chế độ Hướng dẫn viên (Tour Guide Mode): Giọng Tiếng Việt MP3 đóng gói sẵn + Web Speech API
 
-- **Lựa chọn:** `window.speechSynthesis` với bộ lọc tự động ưu tiên giọng **Online / Natural** tiếng Việt (`Microsoft HoaiMy Online`, `Microsoft NamMinh Online` trên Edge; `Google Tiếng Việt` trên Chrome), kết hợp khung kịch bản kiểu teleprompter, nút Phát/Dừng, Tới/Lùi, chỉnh tốc độ và công tắc *Tự chuyển chặng*.
-- **Phương án thay thế đã cân nhắc:**
-  - *Gọi API TTS bên ngoài (OpenAI / ElevenLabs / Google Cloud TTS)*: Cần API key bí mật và trả phí; không an toàn khi nhúng trực tiếp trong ứng dụng tĩnh phía client.
-  - *Dùng endpoint TTS không chính thức*: Dễ bị chặn CORS hoặc rate-limit giữa buổi thuyết trình.
+- **Lựa chọn:**
+  1. **Mặc định (`🎙️ Giọng Tiếng Việt (Có sẵn)`):** Tạo sẵn 17 tệp giọng đọc tiếng Việt tự nhiên (`public/audio/voice/stop-*.mp3`) bằng `gTTS` cho toàn bộ 17 chặng hành trình, phát qua HTML5 `<audio>` kèm hỗ trợ điều chỉnh tốc độ (`0.85x–1.25x`) và tự động chuyển chặng.
+  2. **Tùy chọn mở rộng:** Giữ nguyên bộ chọn giọng `Web Speech API` (`Microsoft HoaiMy / NamMinh Online`, `Google Tiếng Việt`) nếu máy người thuyết trình có sẵn gói giọng hệ thống.
 - **Lý do chọn hướng này:**
-  1. Trình chiếu online trên trình duyệt hiện đại (đặc biệt Microsoft Edge và Chrome) đã tích hợp sẵn các giọng neural cloud `vi-VN` tự nhiên mà không cần API key.
-  2. Khi thiết bị không có giọng `vi-VN` (hoặc chưa kịp tải), cơ chế bảo vệ chống vòng lặp tự nhảy trạm sẽ giữ nguyên màn hình lời dẫn để người thuyết trình tự đọc theo kịch bản mà không bị lỗi hay trôi slide.
+  1. Thực tế kiểm tra trên nhiều trình duyệt (Safari, Firefox, trình duyệt nhúng hoặc máy chưa cài gói giọng `vi-VN`) cho thấy `window.speechSynthesis.getVoices()` thường trả về rỗng.
+  2. Đóng gói sẵn 17 tệp `.mp3` (~3,1 MB tổng cộng) đảm bảo **100% người xem mở link `https://quanbeo2k.github.io/Italy/` trên máy tính hay điện thoại đều nghe được giọng hướng dẫn viên tiếng Việt ngay lập tức** mà không phải cài thêm gì.
 
 ---
 
