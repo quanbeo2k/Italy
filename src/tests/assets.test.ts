@@ -18,4 +18,13 @@ describe('assetUrl base-path resolution', () => {
       '/Italy/images/food-pizza.jpg'
     );
   });
+
+  it('resolves relative ./ base paths for extracted ZIP offline HTML viewing', () => {
+    expect(assetUrl('/images/hero-italy.jpg', './')).toBe(
+      './images/hero-italy.jpg'
+    );
+    expect(assetUrl('audio/voice/stop-welcome.mp3', './')).toBe(
+      './audio/voice/stop-welcome.mp3'
+    );
+  });
 });
