@@ -61,7 +61,7 @@ dialog::backdrop {
 /* Leaflet map container overrides for crisp luxury framing */
 .leaflet-container {
   font-family: var(--font-sans);
-  background: #EAE5DC;
+  background: #DCEBF2;
 }
 
 @media (prefers-reduced-motion: reduce) {

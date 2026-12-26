@@ -15,15 +15,16 @@ Tài liệu ghi lại toàn bộ các quyết định kỹ thuật, kiến trúc
 
 ---
 
-## 2. Bản đồ tương tác: Leaflet + OpenStreetMap (thay vì Mapbox / CartoDB)
+## 2. Bản đồ tương tác: Leaflet + Esri World Street Map + Lớp phủ GeoJSON nội bộ
 
-- **Lựa chọn:** Leaflet 1.9.4 sử dụng lớp nền OpenStreetMap (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`).
+- **Lựa chọn:** Leaflet 1.9.4 sử dụng lớp nền **Esri World Street Map** kết hợp lớp vector đường biên giới nước Ý (`src/data/italyGeoJson.ts` — 2 KB).
 - **Phương án thay thế đã cân nhắc:**
-  - *Mapbox GL JS*: Đẹp nhưng bắt buộc tạo tài khoản và gắn Access Token; dễ phát sinh giới hạn quota hoặc lộ key khi để public repo.
-  - *CartoDB Voyager (`basemaps.cartocdn.com`)*: Thử nghiệm ban đầu nhưng khi kiểm tra thực tế trên trình duyệt (`localhost:5173`), CartoDB trả về ô bản đồ thông báo `"API KEY REQUIRED"`, làm hỏng trải nghiệm trực quan.
-- **Lý do chọn OpenStreetMap + Leaflet:**
-  1. Hoàn toàn miễn phí, không cần API key, phù hợp để gửi link công khai cho bạn bè và trình chiếu lớp học.
-  2. Bổ sung thêm thanh nút chọn nhanh các thành phố phía trên bản đồ để hỗ trợ điều hướng bàn phím (accessibility) và xử lý `isolate z-0` để các lớp pane của Leaflet không đè lên thanh điều khiển Tour Guide Mode.
+  - *Mapbox GL JS*: Bắt buộc tài khoản và Access Token.
+  - *CartoDB Voyager (`basemaps.cartocdn.com`)*: Khi kiểm tra thực tế trả về ô bản đồ `"API KEY REQUIRED"`.
+  - *OpenStreetMap (`tile.openstreetmap.org`)*: Khi giải nén gói `.zip` nộp bài và mở trực tiếp `index.html` (`file://`), trình duyệt không gửi header `Referer`, khiến máy chủ OpenStreetMap trả về ảnh lỗi **`403 Access blocked`**.
+- **Lý do chọn Esri World Street Map + GeoJSON nội bộ:**
+  1. Máy chủ tile Esri World Street Map cho phép tải bình thường ngay cả khi mở `index.html` trực tiếp qua `file://` sau khi giải nén file `.zip`, không cần API key và không bị chặn `403`.
+  2. Lớp `ITALY_GEOJSON` nhúng sẵn bên dưới đảm bảo dù người xem mở hoàn toàn offline, bản đồ hình chiếc ủng cùng hai đảo Sicily và Sardinia vẫn hiển thị rõ nét cùng đầy đủ 10 ghim tọa độ tương tác.
 
 ---
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { Compass, Headphones, MapPin, Navigation } from 'lucide-react';
+import { ITALY_GEOJSON } from '../data/italyGeoJson';
 import type { ChapterId, ItalyLocation } from '../types/italy';
 import { ImageCredit } from './ImageCredit';
 
@@ -44,10 +45,24 @@ export function InteractiveMapSection({
       scrollWheelZoom: false,
     });
 
-    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 18,
-    });
+    // Offline-safe Italy silhouette layer so the boot shape renders even without internet or on file://
+    L.geoJSON(ITALY_GEOJSON, {
+      style: {
+        color: '#008C45',
+        weight: 1.5,
+        fillColor: '#F3ECE0',
+        fillOpacity: 0.9,
+      },
+    }).addTo(map);
+
+    // Esri World Street Map works reliably without Referer headers (unlike tile.openstreetmap.org on file://)
+    const tiles = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, TomTom, FAO, NOAA, USGS',
+        maxZoom: 18,
+      }
+    );
     tiles.on('tileerror', () => setTileError(true));
     tiles.on('tileload', () => setTileError(false));
     tiles.addTo(map);
