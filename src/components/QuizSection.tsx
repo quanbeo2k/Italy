@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Award, CheckCircle2, RotateCcw, Trophy, XCircle } from 'lucide-react';
 import { calculateQuizResult } from '../lib/quiz';
+import { playQuizFeedback } from '../lib/soundEffects';
 import type { QuizQuestion } from '../types/italy';
 
 interface QuizSectionProps {
@@ -20,6 +21,7 @@ export function QuizSection({ questions }: QuizSectionProps) {
 
   const handleSelectOption = (optionIndex: number) => {
     if (!currentQuestion || hasAnsweredCurrent) return;
+    playQuizFeedback(optionIndex === currentQuestion.correctIndex);
     setAnswers((prev) => ({
       ...prev,
       [currentQuestion.id]: optionIndex,

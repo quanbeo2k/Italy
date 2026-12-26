@@ -67,4 +67,17 @@ Tài liệu ghi lại toàn bộ các quyết định kỹ thuật, kiến trúc
   - *Vercel / Netlify CLI*: Máy hiện chưa cài CLI và chưa đăng nhập tài khoản dịch vụ thứ ba.
 - **Lý do chọn GitHub Pages:**
   1. Repository đã được host sẵn tại `https://github.com/quanbeo2k/Italy.git`, nên GitHub Pages cung cấp link công khai cố định, miễn phí, HTTPS tự động tại **`https://quanbeo2k.github.io/Italy/`**.
-  2. Mỗi lần cập nhật code trên `main`, GitHub Actions tự động chạy toàn bộ 24 unit/component test rồi mới publish bản build mới, đảm bảo link gửi cho bạn bè luôn ổn định.
+  2. Mỗi lần cập nhật code trên `main`, GitHub Actions tự động chạy toàn bộ unit/component test rồi mới publish bản build mới, đảm bảo link gửi cho bạn bè luôn ổn định.
+
+---
+
+## 7. Âm thanh & Nhạc nền Cổ điển Ý (`public/audio/vivaldi-spring.ogg` + Web Audio API)
+
+- **Lựa chọn:**
+  1. Nhạc nền **Antonio Vivaldi – *The Four Seasons: Spring (Allegro)*** bản thu tự do trên Wikimedia Commons (lưu cục bộ tại `public/audio/vivaldi-spring.ogg`), điều khiển qua nút **Nhạc Ý** trên thanh điều hướng và tự động bật êm khi nhấn **BẮT ĐẦU HÀNH TRÌNH**.
+  2. Hiệu ứng âm thanh chuyển cảnh & phản hồi Quiz (`src/lib/soundEffects.ts`) tổng hợp trực tiếp bằng **Web Audio API** (`AudioContext`), không cần tải thêm tệp rời.
+- **Lý do chọn:**
+  1. Vivaldi là nhà soạn nhạc Baroque vĩ đại của Venice (Ý), giai điệu *Mùa Xuân* mang không khí tươi sáng, trang trọng đúng tinh thần du lịch – văn hóa Ý và hoàn toàn miễn phí bản quyền mở.
+  2. Tích hợp cơ chế **Smart Volume Ducking**: khi giọng thuyết minh Tour Guide đang đọc, nhạc nền tự động hạ nhỏ xuống mức `0.08` để không lấn át lời dẫn tiếng Việt, và nâng trở lại khi tạm dừng.
+  3. Lưu tệp nhạc cục bộ thay vì phát từ trang nhạc ngoài giúp tránh lỗi CORS và đứt kết nối giữa buổi thuyết trình.
+

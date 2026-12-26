@@ -6,7 +6,9 @@ import {
   Maximize2,
   Menu,
   Minimize2,
+  Music,
   Search,
+  VolumeX,
   X,
 } from 'lucide-react';
 import type { ChapterId } from '../types/italy';
@@ -35,9 +37,11 @@ interface NavbarProps {
   journeyProgress: number;
   isTourOpen: boolean;
   isFullscreen: boolean;
+  isMusicPlaying?: boolean;
   onNavigate: (id: ChapterId) => void;
   onOpenSearch: () => void;
   onToggleTour: () => void;
+  onToggleMusic?: () => void;
   onToggleFullscreen: () => void;
 }
 
@@ -46,9 +50,11 @@ export function Navbar({
   journeyProgress,
   isTourOpen,
   isFullscreen,
+  isMusicPlaying = false,
   onNavigate,
   onOpenSearch,
   onToggleTour,
+  onToggleMusic,
   onToggleFullscreen,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -124,6 +130,27 @@ export function Navbar({
 
         {/* Action Cluster */}
         <div className="flex items-center gap-1.5 sm:gap-2">
+          {onToggleMusic && (
+            <button
+              type="button"
+              onClick={onToggleMusic}
+              aria-pressed={isMusicPlaying}
+              className={`flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                isMusicPlaying
+                  ? 'border-[#C9A84C] bg-[#FAF3E0] text-[#8F6D19]'
+                  : 'border-stone-300 bg-white text-stone-700 hover:border-[#C9A84C]'
+              }`}
+              title="Bật/Tắt nhạc nền cổ điển Ý (Vivaldi – Mùa Xuân)"
+            >
+              {isMusicPlaying ? (
+                <Music className="h-3.5 w-3.5 text-[#008C45]" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" />
+              )}
+              <span className="hidden sm:inline">Nhạc Ý</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onOpenSearch}

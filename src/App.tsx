@@ -7,8 +7,10 @@ import { QUIZ_QUESTIONS } from './data/quiz';
 import { SEARCH_INDEX } from './data/searchIndex';
 import { TOUR_STOPS } from './data/tourStops';
 import { useFullscreen } from './hooks/useFullscreen';
+import { useBackgroundMusic } from './hooks/useBackgroundMusic';
 import { useTourGuide } from './hooks/useTourGuide';
 import { calculateJourneyProgress, mergeVisitedChapters } from './lib/progress';
+import { playTransitionChime } from './lib/soundEffects';
 import type { ChapterId, TourStop } from './types/italy';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -75,6 +77,7 @@ export default function App() {
 
   const handleStopNavigate = useCallback(
     (stop: TourStop) => {
+      playTransitionChime(stop.transitionTheme);
       if (stop.mapLocationId) {
         setSelectedMapLocationId(stop.mapLocationId);
       }
@@ -94,6 +97,15 @@ export default function App() {
     stops: TOUR_STOPS,
     onNavigateToStop: handleStopNavigate,
   });
+
+  const music = useBackgroundMusic({
+    isNarrationPlaying: tour.isPlaying,
+  });
+
+  const handleStartJourney = useCallback(() => {
+    void music.startMusic();
+    tour.startTour();
+  }, [music, tour]);
 
   // Track active section and visited progress as user scrolls naturally
   useEffect(() => {
@@ -189,15 +201,17 @@ export default function App() {
           journeyProgress={journeyProgress}
           isTourOpen={tour.isOpen}
           isFullscreen={isFullscreen}
+          isMusicPlaying={music.isMusicPlaying}
           onNavigate={scrollToSection}
           onOpenSearch={handleOpenSearch}
           onToggleTour={tour.toggleOpen}
+          onToggleMusic={music.toggleMusic}
           onToggleFullscreen={toggleFullscreen}
         />
 
         <main className={tour.isOpen ? 'pb-56' : ''}>
           <HeroSection
-            onStartJourney={tour.startTour}
+            onStartJourney={handleStartJourney}
             onJumpToMap={() => scrollToSection('map')}
           />
 
